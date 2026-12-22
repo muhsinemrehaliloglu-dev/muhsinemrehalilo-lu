@@ -1,0 +1,25 @@
+const socials = [
+  { name: "Instagram", detail: "@instagram-hesabi", href: "#" },
+  { name: "TikTok", detail: "@tiktok-hesabi", href: "#" },
+  { name: "YouTube", detail: "YouTube kanalı", href: "#" },
+  { name: "Spotify", detail: "Podcast ve yayın kayıtları", href: "#" }
+];
+const roles = [
+  ["01", "Radyo Programcılığı", "Canlı yayın, dinleyiciyle etkileşim ve ses üzerinden hikâye anlatımı."],
+  ["02", "DJ Performansları", "Müzik seçkisi, sahne enerjisi ve etkinliklere özel performanslar."],
+  ["03", "Podcast & Videocast", "Radyo yayınlarından bağımsız, yeni formatlar ve özgün sohbetler."],
+  ["04", "Dijital İçerik", "Sosyal medya için fikir, format ve içerik üretimi."]
+];
+export default function Home() {
+  return <main>
+    <header className="header"><a className="logo" href="#top">MEH<span>.</span></a><nav><a href="#about">Hakkımda</a><a href="#podcast">Podcast</a><a href="#social">Sosyal medya</a><a href="#media">Medya kiti</a><a className="nav-cta" href="#contact">İletişim ↗</a></nav></header>
+    <section className="hero wrap" id="top"><div className="hero-copy"><p className="eyebrow">● KİŞİSEL MARKA & YARATICI ÜRETİM</p><h1>Sesimle,<br/><em>fikrimle,</em><br/>hikâyemle.</h1><p className="lead">Ben Muhsin Emre Haliloğlu. Radyo, sahne ve dijital dünyada hikâyeler anlatıyor; fikirleri içeriklere dönüştürüyorum.</p><div className="actions"><a className="button dark" href="#about">Beni tanıyın ↗</a><a className="underlined" href="#contact">İş birliği için ulaşın</a></div></div><div className="portrait"><div className="portrait-inner"><b>MEH</b><small>PORTRE FOTOĞRAFI EKLENECEK</small></div><span className="portrait-note">MUHSİN EMRE HALİLOĞLU</span><span className="portrait-meta">ANKARA · TÜRKİYE<br/>ON AIR / ON STAGE / ONLINE</span></div><div className="hero-tags">RADYO PROGRAMCISI <i/> DJ <i/> PODCAST YAYINCISI <i/> DİJİTAL İÇERİK ÜRETİCİSİ</div></section>
+    <section className="band"><div className="wrap band-inner"><p>FARKLI MECRALAR.<br/><strong>TEK BİR YARATICI İMZA.</strong></p><p>Mikrofondan kameraya, sahneden dijital platformlara uzanan üretim yolculuğu.</p></div></section>
+    <section className="section wrap two-col" id="about"><div><p className="eyebrow">01 / HAKKIMDA</p><h2>Merhaba,<br/>ben Muhsin Emre.</h2></div><div><p className="big">İletişimin farklı alanlarında üretmeyi seviyorum. Radyo programcılığı, DJ performansları, podcast ve dijital içerik üretimini aynı yaratıcı dünyanın parçaları olarak görüyorum.</p><p className="muted">Bu platform; yaptığım işleri, devam eden projelerimi ve yeni üretimlerimi bir araya getirmek için hazırlandı. Yayınlardan sahne çalışmalarına, içerik projelerinden iş birliklerine kadar güncel çalışmalarımı burada bulabilirsiniz.</p><div className="roles">{roles.map(([n,t,d])=><article className="role" key={n}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div><b>↗</b></article>)}</div></div></section>
+    <section className="podcast" id="podcast"><div className="wrap two-col podcast-inner"><div><p className="eyebrow">02 / PODCAST</p><h2>Yayın biter.<br/><em>Sohbet devam eder.</em></h2><p className="muted">Radyo yayınlarından seçilen keyifli anlar, sohbetler ve özel içerikler. Dinleyemediğiniz anları yeniden yakalayın.</p><a className="button light" href="#contact">Podcast içeriklerini keşfet ↗</a></div><div className="audio-card"><div className="audio-top"><span>MUHSİN EMRE</span><span>SES ARŞİVİ / 001</span></div><div className="wave">{Array.from({length:35},(_,i)=><i key={i} style={{height:`${18+(i*19)%65}px`}}/>)}</div><div className="audio-bottom"><b>KEYİFLİ ANLAR</b><span>YAKINDA</span></div></div></div></section>
+    <section className="section wrap two-col" id="social"><div><p className="eyebrow">03 / SOSYAL MEDYA</p><h2>Dijitalde<br/>buluşalım.</h2></div><div><p className="big">Yeni içerikler, kamera arkası, yayınlardan kesitler ve güncel projeler için sosyal medya hesaplarımı takip edin.</p><div className="socials">{socials.map((s,i)=><a className="social" href={s.href} key={s.name}><span>0{i+1}</span><b>{s.name}</b><small>{s.detail}</small><strong>↗</strong></a>)}</div></div></section>
+    <section className="media" id="media"><div className="wrap two-col media-inner"><div><p className="eyebrow">04 / MEDYA KİTİ</p><h2>Birlikte<br/><em>neler yapabiliriz?</em></h2></div><div><p className="muted">Deneyim, çalışma alanları, iş birliği modelleri ve seçili projeleri içeren profesyonel medya kiti burada yer alacak.</p><span className="soon">MEDYA KİTİ HAZIRLANIYOR</span></div></div></section>
+    <section className="contact wrap" id="contact"><p className="eyebrow">05 / İLETİŞİM</p><h2>Güzel bir fikriniz<br/>mi var?</h2><p className="muted">Projeler, etkinlikler ve iş birlikleri için benimle iletişime geçin.</p><span className="soon">E-POSTA ADRESİ EKLENECEK</span></section>
+    <footer className="footer"><a className="logo" href="#top">MEH<span>.</span></a><p>© {new Date().getFullYear()} Muhsin Emre Haliloğlu. Tüm hakları saklıdır.</p><a href="#top">Yukarı dön ↑</a></footer>
+  </main>;
+}
